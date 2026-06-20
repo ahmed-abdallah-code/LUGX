@@ -25,6 +25,7 @@ const mostPlayedGames = [
 // ─── RENDER ──────────────────────────────────────────────────────────────────
 
 function renderTrendingGames() {
+  if (!document.querySelector(".trending-games")) return;
   document.querySelector(".trending-games").innerHTML = trendingGames.map(g => `
     <div class="trending-game-card">
       <img src="${g.img}" alt="${g.title}" class="game-img">
@@ -43,6 +44,7 @@ function renderTrendingGames() {
 
 function renderMostPlayedGames() {
   const container = document.querySelector(".most-played-games");
+  if (!container) return;
   container.innerHTML = mostPlayedGames.map(g => `
     <div class="most-played-game-card">
       <img src="${g.img}" alt="${g.title}" class="most-played-img">
@@ -62,6 +64,7 @@ function renderMostPlayedGames() {
 }
 
 function renderCategories() {
+  if (!document.querySelector(".categories")) return;
   document.querySelector(".categories").innerHTML = topCategories.map(c => `
     <div class="category-card">
       <h3 class="category-text">${c.name}</h3>
@@ -102,6 +105,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function initLoginPopup() {
   const modal = document.getElementById("login-modal");
+  if (!modal) return;
 
   document.getElementById("login-btn").addEventListener("click", () => modal.classList.remove("hidden"));
   document.getElementById("modal-close").addEventListener("click", closeModal);
@@ -145,6 +149,7 @@ function closeModal() {
 // ─── SEARCH ──────────────────────────────────────────────────────────────────
 
 function initSearch() {
+  if (!document.getElementById("search-btn")) return;
   const run = () => {
     const q   = document.querySelector(".search-bar").value.trim().toLowerCase();
     const out = document.querySelector(".search-result");
@@ -164,6 +169,7 @@ function initSearch() {
 // ─── VIEW ALL BUTTONS ────────────────────────────────────────────────────────
 
 function initViewAllButtons() {
+  if (!document.getElementById("view-all-trending")) return;
   document.getElementById("view-all-trending").addEventListener("click", () => {
     if (confirm("Are you sure you want to view all trending games?")) alert("Coming Soon!");
   });
@@ -175,9 +181,57 @@ function initViewAllButtons() {
 // ─── VISIT COUNT ─────────────────────────────────────────────────────────────
 
 function initVisitCount() {
+  if (!document.getElementById("visit-count-number")) return;
   const count = (parseInt(localStorage.getItem("visitCount") || "0")) + 1;
   localStorage.setItem("visitCount", count);
   document.getElementById("visit-count-number").textContent = count;
+}
+
+// ─── CONTACT FORM ────────────────────────────────────────────────────────────
+
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name    = document.getElementById("contact-name").value.trim();
+    const email   = document.getElementById("contact-email").value.trim();
+    const age     = document.getElementById("contact-age").value.trim();
+    const message = document.getElementById("contact-message").value.trim();
+
+    const nameErr    = document.getElementById("name-error");
+    const emailErr   = document.getElementById("contact-email-error");
+    const ageErr     = document.getElementById("age-error");
+    const messageErr = document.getElementById("message-error");
+
+    nameErr.textContent = emailErr.textContent = ageErr.textContent = messageErr.textContent = "";
+
+    let ok = true;
+
+    if (!name)                         { nameErr.textContent  = "Name is required.";            ok = false; }
+    if (!email)                        { emailErr.textContent = "Email is required.";           ok = false; }
+    else if (!EMAIL_REGEX.test(email)) { emailErr.textContent = "Enter a valid email address."; ok = false; }
+    if (!age)                          { ageErr.textContent   = "Age is required.";             ok = false; }
+    else if (age < 1 || age > 120)     { ageErr.textContent   = "Enter a valid age (1–120).";   ok = false; }
+    if (!message)                      { messageErr.textContent = "Message cannot be empty.";   ok = false; }
+
+    if (ok) {
+      form.reset();
+      const msg = document.getElementById("success-msg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 5000);
+    }
+  });
+}
+
+// ─── CONTACT LOGIN BTN ───────────────────────────────────────────────────────
+
+function initContactLoginBtn() {
+  const btn = document.getElementById("login-btn");
+  if (!btn || document.getElementById("login-modal")) return;
+  btn.addEventListener("click", () => { window.location.href = "index.html"; });
 }
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
@@ -190,3 +244,5 @@ initLoginPopup();
 initSearch();
 initViewAllButtons();
 initVisitCount();
+initContactForm();
+initContactLoginBtn();
