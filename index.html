@@ -5,59 +5,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LUGX Gaming</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <nav>
-        <a href="#" class="logo-link">
-            <img src="assets/logo.png" alt="LUGX Gaming Logo" class="logo">
-        </a>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#trending">Our Shop</a></li>
-            <li><a href="#most-played">Product Details</a></li>
-            <li><a href="/contact-us.html">Contact Us</a></li>
-        </ul>
-        <button class="login-btn">Login</button>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo-link">
+                <img src="assets/logo.png" alt="LUGX Gaming Logo" class="logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#trending">Our Shop</a></li>
+                <li><a href="#most-played">Product Details</a></li>
+                <li><a href="/contact-us.html">Contact Us</a></li>
+            </ul>
+            <button id="login-btn">Login</button>
+        </div>
+
     </nav>
     <!-- hero -->
     <div class="hero">
         <div class="hero-content">
-            <h5>Welcome to LUGX</h5>
-            <h1>Your Ultimate Gaming Destination!</h1>
-            <p> LUGX Gaming — your go-to platform for discovering top-rated games, exploring new releases, and staying
-                ahead in the gaming world. Join millions of gamers who trust LUGX for the best experience. </p>
-            <div>
-                <input type="text" placeholder="Search for games..." class="search-bar">
-                <p class="search-result"></p>
-                <button class="search-btn">Search Now</button>
+            <div class="hero-text">
+                <h3 class="welcome-text">Welcome to LUGX</h3>
+                <h1 class="hero-main-title">Your Ultimate Gaming Destination!</h1>
+                <p class="hero-description"> LUGX Gaming — your go-to platform for discovering top-rated games,
+                    exploring new releases, and
+                    staying
+                    ahead in the gaming world. Join millions of gamers who trust LUGX for the best experience. </p>
+                <div class="hero-search">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search for games..." class="search-bar">
+                        <button id="search-btn">Search Now</button>
+                    </div>
+                    <div class="search-result"></div>
+                </div>
             </div>
-
-        </div>
-        <div class="hero-image">
-            <img src="assets/hero-image.png" alt="Hero Image">
+            <img src="assets/banner-image.jpg" alt="Hero Image" class="hero-img">
         </div>
     </div>
     <!-- trending -->
-    <section id="trending" class="trending-section">
+    <section id="trending" class="trending-section sec">
         <div class="section-header">
-            <p class="section-subtitle">🔥 Hot Right Now</p>
-            <div class="section-title">
-                <h2>Trending Games</h2>
-                <a href="#" class="view-all">View All</a>
+            <p class="sec-header-text">🔥 Hot Right Now</p>
+            <div class="sec-title-container">
+                <h2 class="sec-title">Trending Games</h2>
+                <button id="view-all-trending"> <a href="#">View All</a></button>
             </div>
         </div>
 
         <div class="trending-games">
             <!-- Game Cards -->
-            <div class="game-card">
-                <img src="assets/game1.jpg" alt="Game 1">
-                <h3>Game Category 1</h3>
-                <div>
-                    <h3>Game Title 1</h3>
-                    <a href="#" class="view-details"><img src="assets/view-details.png" alt="View Details"></a>
-                </div>
+            <div class="trending-game-card">
+                <img src="assets/trending-01.jpg" alt="Game 1" class="game-img">
+                <div class="game-details">
+                    <div class="game-title-container">
+                        <h3 class="game-category">Game Category 1</h3>
+                        <h3 class="game-title">Game Title 1</h3>
+                    </div>
+                    <a href="#" class="view-details"><img src="assets/online-shopping.png" alt="View Details"
+                            class="view-details-img"></a>
 
+                </div>
             </div>
 
         </div>
@@ -67,50 +77,61 @@
     <!-- most played -->
 
     <section id="most-played" class="most-played-section">
-        <div class="section-header">
-            <p class="section-subtitle">top games</p>
-            <div class="section-title">
-                <h2>Most Played</h2>
-                <a href="#" class="view-all">View All</a>
-            </div>
-        </div>
-        <div class="most-played-games">
-            <!-- Game Cards -->
-            <div class="game-card">
-                <img src="assets/game2.jpg" alt="Game 2">
-                <h3>Game Category 2</h3>
-                <div>
-                    <h3>Game Title 2</h3>
-                    <button class="explore-btn">Explore</button>
+        <div class="most-played-sec">
+            <div class="section-header">
+                <p class="sec-header-text">top games</p>
+                <div class="sec-title-container">
+                    <h2 class="sec-title">Most Played</h2>
+                    <button id="view-all-most-played"> <a href="#">View All</a></button>
                 </div>
+            </div>
+            <div class="most-played-games">
+                <!-- Game Cards -->
+                <div class="most-played-game-card">
+                    <img src="assets/top-game-01.jpg" alt="Game 2">
 
+                    <div class="most-played-game-details">
+                        <h3 class="game-category">Game Category 2</h3>
+                        <h3 class="game-title">Game Title 2</h3>
+                        <button id="explore-btn">Explore</button>
+                    </div>
+
+                </div>
             </div>
         </div>
     </section>
 
     <!-- top categories -->
-    <section id="top-categories" class="top-categories-section">
-        <div class="section-header">
-            <p class="section-subtitle">top games</p>
-            <h2 class="section-title">Top Categories</h2>
+    <section id="top-categories" class="top-categories-section sec">
+        <div class="sec-categories centered">
+            <p class="sec-header-text">top games</p>
+            <div class="sec-title-container">
+                <h2 class="sec-title">Top Categories</h2>
+            </div>
         </div>
         <div class="categories">
             <!-- Category Cards -->
             <div class="category-card">
-                <img src="assets/category1.jpg" alt="Category 1">
-                <h3>Category 1</h3>
+                <h3 class="category-text">Category 1</h3>
+
+                <div class="category-img-container">
+
+                    <img src="assets/categories-01.jpg" alt="Category 1" class="category-img">
+
+                </div>
+
+
             </div>
         </div>
     </section>
 
-    <section id="visit-count">
-        <div class="visit-count-content">
+    <section id="visit-count" class="sec centered">
+        <div class="visit-count-container">
             <h4>🎮 Welcome back! You have visited <span id="visit-count-number"></span> times. </h4>
-
         </div>
     </section>
 
-    <footer>
+    <footer class="footer-section">
         <div class="footer-content">
             <p>copyright &copy; 2026 LUGX Gaming Company. All rights reserved. </p>
 
