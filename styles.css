@@ -202,11 +202,11 @@ button:hover {
 
 .trending-game-card {
     position: relative;
-    width: 100%;
+    flex: 1;
+    min-width: 160px;
     height: 240px;
-    object-fit: cover;
-    display: block;
     border-radius: 20px;
+    overflow: hidden;
 }
 
 .trending-game-card:hover {
@@ -215,7 +215,97 @@ button:hover {
 
 .game-img {
     position: absolute;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+}
+
+.trending-game-card {
+    overflow: hidden;
+}
+
+.most-played-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.search-result {
+    color: #c9b8ff;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal {
+    background: #1a0a40;
+    border: 1px solid rgba(108, 63, 245, 0.4);
+    border-radius: 20px;
+    padding: 40px;
+    width: 380px;
+    position: relative;
+}
+
+.modal-title {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    color: #fff;
+    font-size: 1.2rem;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-error {
+    display: block;
+    color: #ff5555;
+    font-size: 0.8rem;
+    min-height: 16px;
+}
+
+.modal-submit {
+    width: 100%;
+    margin-top: 8px;
+    box-sizing: border-box;
 }
 
 .game-details {
@@ -327,6 +417,10 @@ button:hover {
     object-fit: cover;
     display: block;
     transition: transform 0.4s;
+}
+
+.category-img:hover {
+    transform: scale(1.08);
 }
 
 .centered {

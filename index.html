@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUGX Gaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="assets/logo-minimized.png" type="image/x-icon">
     <link rel="stylesheet" href="styles.css">
+    <title>LUGX Gaming</title>
 </head>
 
 <body>
@@ -56,20 +58,7 @@
         </div>
 
         <div class="trending-games">
-            <!-- Game Cards -->
-            <div class="trending-game-card">
-                <img src="assets/trending-01.jpg" alt="Game 1" class="game-img">
-                <div class="game-details">
-                    <div class="game-title-container">
-                        <h3 class="game-category">Game Category 1</h3>
-                        <h3 class="game-title">Game Title 1</h3>
-                    </div>
-                    <a href="#" class="view-details"><img src="assets/online-shopping.png" alt="View Details"
-                            class="view-details-img"></a>
-
-                </div>
-            </div>
-
+            <!-- rendered by script.js -->
         </div>
 
     </section>
@@ -86,17 +75,7 @@
                 </div>
             </div>
             <div class="most-played-games">
-                <!-- Game Cards -->
-                <div class="most-played-game-card">
-                    <img src="assets/top-game-01.jpg" alt="Game 2">
-
-                    <div class="most-played-game-details">
-                        <h3 class="game-category">Game Category 2</h3>
-                        <h3 class="game-title">Game Title 2</h3>
-                        <button id="explore-btn">Explore</button>
-                    </div>
-
-                </div>
+                <!-- rendered by script.js -->
             </div>
         </div>
     </section>
@@ -110,18 +89,7 @@
             </div>
         </div>
         <div class="categories">
-            <!-- Category Cards -->
-            <div class="category-card">
-                <h3 class="category-text">Category 1</h3>
-
-                <div class="category-img-container">
-
-                    <img src="assets/categories-01.jpg" alt="Category 1" class="category-img">
-
-                </div>
-
-
-            </div>
+            <!-- rendered by script.js -->
         </div>
     </section>
 
@@ -138,6 +106,27 @@
         </div>
     </footer>
 
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <h2 class="modal-title">Login</h2>
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <input type="email" id="login-email" placeholder="Email address">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Password">
+                </div>
+                <span class="form-error" id="email-error"></span>
+                <span class="form-error" id="password-error"></span>
+                <button type="submit" class="modal-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
