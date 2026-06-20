@@ -78,6 +78,7 @@ function renderCategories() {
 // ─── ACTIVE NAV ──────────────────────────────────────────────────────────────
 
 function initActiveNav() {
+  if (document.querySelector(".nav-links .nav-selected")) return;
   const links = document.querySelectorAll(".nav-links a");
 
   function setActive(href) {
@@ -107,7 +108,10 @@ function initLoginPopup() {
   const modal = document.getElementById("login-modal");
   if (!modal) return;
 
-  document.getElementById("login-btn").addEventListener("click", () => modal.classList.remove("hidden"));
+  const openModal = () => modal.classList.remove("hidden");
+  document.getElementById("login-btn").addEventListener("click", openModal);
+  const navLoginBtn = document.getElementById("nav-login-btn");
+  if (navLoginBtn) navLoginBtn.addEventListener("click", openModal);
   document.getElementById("modal-close").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
@@ -187,6 +191,26 @@ function initVisitCount() {
   document.getElementById("visit-count-number").textContent = count;
 }
 
+// ─── HAMBURGER ───────────────────────────────────────────────────────────────
+
+function initHamburger() {
+  const hamburger = document.getElementById("hamburger");
+  const navLinks  = document.querySelector(".nav-links");
+  if (!hamburger) return;
+
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("open");
+    navLinks.classList.toggle("open");
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("open");
+      navLinks.classList.remove("open");
+    });
+  });
+}
+
 // ─── CONTACT FORM ────────────────────────────────────────────────────────────
 
 function initContactForm() {
@@ -229,9 +253,12 @@ function initContactForm() {
 // ─── CONTACT LOGIN BTN ───────────────────────────────────────────────────────
 
 function initContactLoginBtn() {
+  if (document.getElementById("login-modal")) return;
+  const redirect = () => { window.location.href = "index.html"; };
   const btn = document.getElementById("login-btn");
-  if (!btn || document.getElementById("login-modal")) return;
-  btn.addEventListener("click", () => { window.location.href = "index.html"; });
+  if (btn) btn.addEventListener("click", redirect);
+  const navBtn = document.getElementById("nav-login-btn");
+  if (navBtn) navBtn.addEventListener("click", redirect);
 }
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
@@ -244,5 +271,6 @@ initLoginPopup();
 initSearch();
 initViewAllButtons();
 initVisitCount();
+initHamburger();
 initContactForm();
 initContactLoginBtn();
